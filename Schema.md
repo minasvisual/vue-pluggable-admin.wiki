@@ -23,13 +23,14 @@
             "name": "id",                       // Data object index
             "label": "ID",                      // Visible label
             "type": "text",                     // Default 'text' | Formkit input type
-            "config":{                          // Table grid config | Optional
+            "config":{                          // Table grid config | Optional - See Table Page Docs
                 "grid": true,                   // Visible in grid
                 "sort": 0                       // Sort order in grid
+                "type": "text",                 // Table cell format presenter - optional - def:text
                 "sorter": false                 // Disable column Sorter grid
                 "filter": false                 // Disable filter search in grid  Boolean/Object (change input config) - Def true
-                "actions": {}                   // cell type options |  see on each cell type schema
-            }                                   // Docs link: https://vueformulate.com/guide/inputs/
+                "actions": {}                   // cell type options | see on each cell type schema docs
+            }                                   
         } 
     ],
     "api": {                                        // Crud endpoint config
