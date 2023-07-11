@@ -46,6 +46,7 @@ app.vue
   import { ref, nextTick } from 'vue'  
   const data = ref()
 
+  // See full schema docs: https://github.com/minasvisual/vue-pluggable-admin/wiki/Schema 
   const schema = {
     properties:[
       {
