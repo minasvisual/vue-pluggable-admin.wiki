@@ -13,11 +13,16 @@ npm install vue3-pluggable-admin @formkit/vue
 main.ts
 ```ts
 import '../node_modules/vue3-pluggable-admin/dist/assets/output-60960543.css'
-import Pluggable from 'vue3-pluggable-admin';
+import { CustomInputs, Pluggable } from 'vue3-pluggable-admin';
 import { plugin, defaultConfig } from '@formkit/vue'
 
 //After const app = createApp(App)
-app.use(plugin, defaultConfig)
+app.use(plugin, defaultConfig({
+  inputs:{
+    ...CustomInputs // Add custom pluggable inputs 
+    // you can add yours: check docs https://formkit.com/guides/create-a-custom-input
+  }
+}))
 app.use(Pluggable)
 ```
 
