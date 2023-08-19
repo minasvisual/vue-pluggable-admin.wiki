@@ -10,9 +10,17 @@ Inspired on Md-crud angular of ClassHP - [https://github.com/ClassHP/md-crud](ht
 npm install vue3-pluggable-admin @formkit/vue
 ```
 
+index.html (Tailwind CSS basic styles)
+```html
+<head>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  ...
+</head>
+```
+
 main.ts
 ```ts
-import '../node_modules/vue3-pluggable-admin/dist/assets/output-60960543.css'
+import 'vue3-pluggable-admin/dist/vue3-pluggable-admin.css'
 import { CustomInputs, Pluggable } from 'vue3-pluggable-admin';
 import { plugin, defaultConfig } from '@formkit/vue'
 
@@ -72,12 +80,4 @@ app.vue
     })
   }
 </script>
-```
-
-index.html (Tailwind CSS basic styles)
-```html
-<head>
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  ...
-</head>
 ```
