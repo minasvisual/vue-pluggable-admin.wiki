@@ -61,6 +61,23 @@ Currency input, that transforms 9,99 to 9.99 float output.
   }
 }
 ```
+#### Multiple
+- Similar to dynamic, multiple list data of endpoint to a filtable grid to multiple checkboxes selections
+```
+{
+  name: 'users',
+  label: 'Users',
+  type: 'multiple',  
+  options:[],
+  model:{
+    api:{
+      rootApi: 'https://fakestoreapi.com/users',
+      fieldValue: 'id',
+      fieldLabel: 'username'
+    }
+  }
+}
+```
 #### image
 Show image thumb and url input to change data 
 ```
@@ -104,7 +121,7 @@ Additional props:
 
 ```
 #### toggle
-- Boolean / tiny int field - accept 1/0 or true/false
+Boolean / tiny int field - accept 1/0 or true/false
 
 Additional props:
 - readonly: boolean - if true set as disabled toggle
