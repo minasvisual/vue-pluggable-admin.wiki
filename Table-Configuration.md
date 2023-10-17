@@ -3,15 +3,18 @@
 ### General
 ```
 {
-  "grid": true,                       // Show on grid true|false
-  "sort": 1                           // Sort column order
-  "label": "ID"                       // Column label overwrite (def: field label)
-  "type": "html"                      // Cell type (see below options)
-  "options": []                       // input options (select|autocomplete)
-  "sorter": true                      // column sorter table (def: true)
-  "filter": {                         // column filter table (def: true) - object modify input type 
-     "type": "number" 
-  }     
+  "name": "id",
+  "config":{
+    "grid": true,                       // Show on grid true|false
+    "sort": 1                           // Sort column order
+    "label": "ID"                       // Column label overwrite (def: field label)
+    "type": "html"                      // Cell type (see below options)
+    "options": []                       // input options (select|autocomplete)
+    "sorter": true                      // column sorter table (def: true)
+    "filter": {                         // column filter table (def: true) - object modify input type 
+       "type": "number" 
+    }     
+  }
 }
 ```
 
