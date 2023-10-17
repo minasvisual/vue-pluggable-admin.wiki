@@ -10,9 +10,7 @@
     "canCreate": true                           // Default true | if false, remove create (plus) button
     "canEdit": true                             // Default true | if false, remove edit row button
     "canDelete": true                           // Default true | if false, remove delete row button
-    "submit": true                              // Default true | if false, remove submit and cancel form buttons
-    "layout": "table",                          // DEfault table | Default grid view - options: table|card
-    "alerts": false,                            // Alerts state | If true, send chrome notification to grid/form data update
+    "submit": true                              // Default true | if false, remove submit and cancel form buttons 
     "tableClasses": "p-5",                      // Define table tag additional classes
     "formClasses": "p-5",                       // Define form tag additional classes
 //
@@ -23,6 +21,8 @@
             "name": "id",                       // Data object index
             "label": "ID",                      // Visible label
             "type": "text",                     // Default 'text' | Formkit input type
+            "ignore": false,                    // Default false  | Ignore field when form submitted (ex: ignore id when call update) 
+            "options': []                       // For select, radio, checkbox, etc
             "config":{                          // Table grid config | Optional - See Table Page Docs
                 "grid": true,                   // Visible in grid
                 "sort": 0                       // Sort order in grid
@@ -34,22 +34,22 @@
         } 
     ],
     "api": {                                        // Crud endpoint config
-        "rootApi": "https://project.com/users",     // Endpoint base url - Required
+        "rootApi": "https://project.com/users",     // Endpoint base url - Required ( you can interpolate source using template {id} )
 //
 //Optional 
 //
-        "urlGet": "{query}",                        // Get all url expression | default ('/{rootApi}/{query}') 
-        "urlGetById": "/{id}{query}",               // Get by id url expression | default ( def: '/{rootApi}/{primaryKey}{query}') 
-        "urlPost": "/",                             // Create url expression ( def: '/{rootApi}')
-        "urlPatch": "/{id}",                        // Update url expression ( def: '/{rootApi}/{primaryKey}') 
-        "urlDelete": "/{id}",                       // Delete url expression ( def: '/{rootApi}/{primaryKey}')
+        "urlGet": "{query}",                        // Get all url expression | default ( {rootApi} + '/{querystrings}') 
+        "urlGetById": "/{id}{query}",               // Get by id url expression | default ( def: {rootApi} + '/{primaryKey}{querystrings}') 
+        "urlPost": "/",                             // Create url expression ( def: {rootApi} + '/')
+        "urlPatch": "/{id}",                        // Update url expression ( def: {rootApi} + '/{id}') 
+        "urlDelete": "/{id}",                       // Delete url expression ( def: {rootApi} + '/{id}')
         "methodGet": "GET",                         // Get all method (def: GET)
         "methodGetById": "GET",                     // Get One by id method (def: GET)
         "methodPost": "POST",                       // Create method (def: POST)
         "methodPatch": "PUT",                       // Update method (def: PUT)
         "methodDelete": "DELETE",                   // Delete method (def: DELETE)
-        "bypassGetData": false                      // Use table resource prop intead automatic http request (def: false)
-        "bypassGetById": false                      // Use form data prop instead automatic GetById http request (def: false)
+        "getData": true                             // Use table resource prop intead automatic http request (def: true)
+        "getDataById": true                         // Use form data prop instead automatic GetById http request (def: true)
         "wrapData": "results",                      // Get sublevel response data (ex response: { results: [...] } means 'results') - Optional
         "totalData": "count",                       // Get Count data field | if not exists is data.length by default
         "wrapDataById": "data",                     // Get sublevel response data of getById request (ex: { data: {...} } means 'data') - optional  
