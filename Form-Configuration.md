@@ -105,6 +105,16 @@ optional attributes:
    },
  }
 ```
+
+#### Object
+Dynamic management object key/values
+``` 
+{
+   "name": "meta",
+   "type": "object"
+}
+``` 
+
 #### tags
 Array, Json tags field, to manage array data on input/output form	
 
