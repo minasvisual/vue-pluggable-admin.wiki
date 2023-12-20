@@ -157,3 +157,21 @@ Docs https://lodash.com/docs/4.17.15#template
   }
 }
 ```
+#### belongsTo
+- Render json array as tags
+```
+{
+  "name": "user_id",
+  "model":{
+    "api":{
+      "rootApi": 'https://fakestoreapi.com/users',
+      "fieldValue": 'id',
+      "fieldLabel": 'username'
+    }
+  },
+  "config":{
+    "grid": true,
+    "type": "belongsTo", // get relation by http request 
+  }
+}
+```
