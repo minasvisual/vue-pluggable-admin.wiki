@@ -21,13 +21,17 @@ index.html (Tailwind CSS basic styles)
 main.ts
 ```ts
 import 'vue3-pluggable-admin/dist/vue3-pluggable-admin.css'
-import { CustomInputs, Pluggable } from 'vue3-pluggable-admin';
+import { CustomInputs, CustomPlugins, Pluggable } from 'vue3-pluggable-admin';
 import { plugin, defaultConfig } from '@formkit/vue'
 
 //After const app = createApp(App)
 app.use(plugin, defaultConfig({
   inputs:{
     ...CustomInputs // Add custom pluggable inputs 
+    // you can add yours: check docs https://formkit.com/guides/create-a-custom-input
+  },
+  plugins:{
+    ...CustomPlugins,// Add custom pluggable plugins
     // you can add yours: check docs https://formkit.com/guides/create-a-custom-input
   }
 }))
