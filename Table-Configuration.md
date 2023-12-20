@@ -1,4 +1,4 @@
-# Table crud configuration
+# Table row configuration
 
 ### General
 ```
@@ -18,7 +18,7 @@
 }
 ```
 
-# Type Options
+# Row types options
 #### text (default)
 ```
 {
