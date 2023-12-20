@@ -136,6 +136,24 @@ Docs https://lodash.com/docs/4.17.15#template
 }
 ```
 #### image
-- soon docs
+- Render image thumb and modal preview
+```
+{
+  "name": "cover",
+  "config":{
+    "grid": true,
+    "type": "image", // value of field will be defined as image src 
+  }
+}
+```
 #### tags
-- soon docs
+- Render json array as tags
+```
+{
+  "name": "tags",
+  "config":{
+    "grid": true,
+    "type": "tags", // '["tag1","tag2"]'
+  }
+}
+```
