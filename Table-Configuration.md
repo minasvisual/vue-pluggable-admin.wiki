@@ -19,22 +19,122 @@
 ```
 
 # Type Options
-#### text
-- soon docs
+#### text (default)
+```
+{
+  "name": "id",
+  "config":{
+    "grid": true
+  }
+}
+```
 #### html
-- soon docs
+- Render field value as html on grid table
+```
+{
+  "name": "description",
+  "config":{
+    "grid": true,
+    "type": "html" // value of field description will be rendered as html
+  }
+}
+```
 #### object
-- soon docs
+- Render object sublevel values
+```
+{
+  "name": "address", 
+  "config":{
+    "grid": true,
+    "type": "object",
+    "action":{
+       "name": "street" // render address.street value
+    }
+  }
+}
+```
 #### date
-- soon docs
+- Render date formated values
+```
+{
+  "name": "created_at", 
+  "config":{
+    "grid": true,
+    "type": "date",
+    "action":{
+       "format": "MM/DD/YYYY HH:mm",  // optional | moment js format query
+       "from": "DD/MM/YYYY HH:mm:ss", // optional | from format (if original value is not ISO)
+       "utc": false                   // optional | if should render as UTC
+    }
+  }
+}
+```
 #### expression
-- soon docs
+- Render template string as html - template(' ... ')({ data, row, cell })
+  - data: field value
+  - row: all grid row values (ex: row.id)
+  - cell: field configuration (ex: cell.key, cell.name, cell.label, cell.type)
+
+Docs https://lodash.com/docs/4.17.15#template
+```
+{
+  "name": "name", 
+  "config":{
+    "grid": true,
+    "type": "expression",
+    "action":{
+       "template": "Hello ${data}" // render html interpolation
+    }
+  }
+}
+```
 #### link
-- soon docs
+- Render html link 
+```
+{
+  "name": "website", 
+  "config":{
+    "grid": true,
+    "type": "link",
+    "action":{
+       "handler": "https://mantovaniarts.com",
+       "target": "_self",                      | optional
+       "label": "Click ${data}"                | optional - render template string if exists
+    }
+  }
+}
+```
 #### select
-- soon docs
-#### switch
-- soon docs
+- Render selected value if exists
+```
+{
+  "name": "user_id", 
+  "type": "select",
+  "options":[],
+  "model":{
+    "api":{
+      "rootApi": 'https://fakestoreapi.com/users',
+      "fieldValue": 'id',
+      "fieldLabel": 'username'
+    }
+  },
+  "config":{
+    "grid": true,
+    "type": "select", // automatically get options field or you can set custom values 
+  }
+}
+```
+#### toggle
+- Render toggle input
+```
+{
+  "name": "status", 
+  "config":{
+    "grid": true,
+    "type": "toggle"
+  }
+}
+```
 #### image
 - soon docs
 #### tags
