@@ -233,3 +233,27 @@ Generate a subform to receive parent data to be submitted.
   }
 }
 ```
+
+#### Nested flows 
+Generate a sub crud to receive parent data to be managed.
+```
+{
+  "$cmp": "CrudFlow",
+  props:{ 
+    schema: {
+      domain: "project1", // To use nested auth, set same domain as root form
+      properties:[
+        {
+          name: "id"
+        },
+        {
+      	  name: "username"
+        }
+      ],
+      api:{
+        rootApi: "https://jsonplaceholder.typicode.com/users/1"
+      }
+    }
+  }
+}
+```
