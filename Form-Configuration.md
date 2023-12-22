@@ -251,7 +251,7 @@ Generate a sub crud to receive parent data to be managed.
         }
       ],
       api:{
-        rootApi: "https://jsonplaceholder.typicode.com/users/1"
+        rootApi: "https://jsonplaceholder.typicode.com/users/{data.id}" // to use root data, interpolate {date.XXX}
       }
     }
   }
